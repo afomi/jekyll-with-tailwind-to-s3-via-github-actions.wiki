@@ -1,11 +1,11 @@
 ## Host a personal website for a few bucks per month
 
-This repository demonstrates who to host a website
+This repository demonstrates how to host a website
 built with Ruby Jekyll and Tailwind CSS
 that is deployed to Amazon S3 with Cloudfront
 and deployed via GitHub Actions.
 
-##### Overview
+##### Things you'll need to do to get the job done
 
 * Create a Jekyll site using Tailwind. (clone this repository)
 * Create an Amazon S3 Bucket.
@@ -14,19 +14,9 @@ and deployed via GitHub Actions.
 * Create an SSL/TLS certificate using Amazon ACM (Amazon Certificate Manager)
 * Buy a new website domain, or use an existing domain.
 
-##### Steps involved
-
-* clone or fork this repository to your own GitHub repo
-* set the variables defined in `/.github/workflows/build-and-deploy.yml`
-  * AWS_ACCESS_KEY
-  * AWS_SECRET_ACCESS_KEY
-  * AWS_SECRET_ACCESS_KEY
-  * AWS_DEFAULT_REGION
-  * AWS_CLOUDFRONT_DISTRIBUTION_ID
-  * JEKYLL_PAT
-
 ##### Instructions
 
+* clone or fork this repository to your own GitHub repo
 * Create an Amazon IAM Account.
 * Create an Amazon S3 Bucket.
   * Set the permissions on the bucket; reference the IAM Account and the Cloudfront Distribution
@@ -36,3 +26,13 @@ and deployed via GitHub Actions.
   * Specify the Certificate created with ACM, for use with the Cloudfront distribution.
 * For the website domain, set a CNAME to the public Cloudfront URL.
   * Set CNAME to verify the domain for use with the Certificate created with ACM.
+
+###### Finally, to deploy the site, configure GitHub Actions
+
+* For each of the variables defined in `/.github/workflows/build-and-deploy.yml`, specify a secret in GitHub Actions
+  * AWS_ACCESS_KEY (IAM)
+  * AWS_SECRET_ACCESS_KEY (IAM)
+  * AWS_S3_BUCKET_NAME (S3)
+  * AWS_DEFAULT_REGION (S3)
+  * AWS_CLOUDFRONT_DISTRIBUTION_ID (Cloudfront)
+  * JEKYLL_PAT (GitHub > Profile > Settings > Developer Settings)
