@@ -8,11 +8,12 @@ and deployed via GitHub Actions.
 ##### Things you'll need to do to get the job done
 
 * Create a Jekyll site using Tailwind. (clone this repository)
-* Create an Amazon S3 Bucket.
-* Create an Amazon IAM Account.
-* Create an Amazon Cloudfront distribution.
-* Create an SSL/TLS certificate using Amazon ACM (Amazon Certificate Manager)
-* Buy a new website domain, or use an existing domain.
+* Create an Amazon S3 Bucket. - that will hold the website files
+* Create an Amazon IAM Account. - used for user permissions in AWS
+* Create an Amazon Cloudfront distribution. - used to replicate and host the files from S3, for a more 'robust' performant website.
+* Create an SSL/TLS certificate using Amazon ACM (Amazon Certificate Manager) - to ensure `https` hosting, rather than `http`
+* Configure a GitHub PAT (Personal Access Token) so GitHub actions can have permissions to run the build and deploy actions.
+* Buy a new website domain, or use an existing domain. - to host the website at a domain of your choosing
 
 ##### Instructions
 
